@@ -23,7 +23,7 @@ app = FastAPI(
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=settings.get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -202,6 +202,11 @@ class ContactStats(BaseModel):
 async def read_root():
     """Serve the main landing page"""
     return FileResponse("src/static/index.html")
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for Azure Web App"""
+    return {"status": "healthy", "app": settings.app_name, "version": settings.app_version}
 
 @app.post("/api/contact", response_model=dict)
 async def submit_contact_form(

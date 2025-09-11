@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Union
 import os
 from pathlib import Path
 
@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     jwt_secret_key: str = "your-jwt-secret-key-change-this-in-production"
 
     # CORS Configuration
-    cors_origins: List[str] = ["http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8000"]
+    cors_origins: Union[List[str], str] = ["http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8000"]
 
     # Email Configuration (for future use)
     smtp_server: str = "smtp.gmail.com"
@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     # WhatsApp Configuration (for future use)
     whatsapp_api_key: str = ""
     whatsapp_phone_number: str = ""
+
+    def get_cors_origins(self) -> List[str]:
+        """Get CORS origins as a list, parsing from string if needed"""
+        if isinstance(self.cors_origins, str):
+            return [origin.strip() for origin in self.cors_origins.split(',') if origin.strip()]
+        return self.cors_origins
 
     class Config:
         env_file = ".env"
