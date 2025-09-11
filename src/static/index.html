@@ -352,7 +352,7 @@
 
         .required-note {
             font-size: 0.85rem;
-            color: #6c757d;
+            color: #e74c3c;
             font-style: italic;
             margin: 0.5rem 0 1.5rem 0;
         }
@@ -1104,7 +1104,7 @@
                     </div>
 
                     <div class="step-indicator">
-                        <span id="stepIndicator">Etapa 1 de 8</span>
+                        <span id="stepIndicator">Etapa 1 de 9</span>
                     </div>
 
                     <div id="message" class="message"></div>
@@ -1452,14 +1452,14 @@
 
                         <!-- Step 6: Service Priorities -->
                         <div class="form-step" data-step="6">
-                            <h4>7. Em ordem de prioridade, o que você julga fundamental na contratação do serviço?</h4>
+                            <h4 class="required">7. Em ordem de prioridade, o que você julga fundamental na contratação do serviço?</h4>
                             <p style="color: #6c757d; margin-bottom: 1.5rem;">(1 = mais importante, 7 = menos importante)</p>
 
                             <div class="form-group service-priorities">
                                 <div class="priority-items">
                                     <div class="priority-item" data-item="atendimento">
                                         <span class="priority-label">Atendimento humanizado e paciente</span>
-                                        <select name="service_priority_atendimento" class="priority-select">
+                                        <select name="service_priority_atendimento" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1472,7 +1472,7 @@
                                     </div>
                                     <div class="priority-item" data-item="seguranca">
                                         <span class="priority-label">Segurança dos dados pessoais</span>
-                                        <select name="service_priority_seguranca" class="priority-select">
+                                        <select name="service_priority_seguranca" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1485,7 +1485,7 @@
                                     </div>
                                     <div class="priority-item" data-item="espaco">
                                         <span class="priority-label">Espaço físico acessível e confortável</span>
-                                        <select name="service_priority_espaco" class="priority-select">
+                                        <select name="service_priority_espaco" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1498,7 +1498,7 @@
                                     </div>
                                     <div class="priority-item" data-item="relatorio">
                                         <span class="priority-label">Relatório de tudo que foi resolvido</span>
-                                        <select name="service_priority_relatorio" class="priority-select">
+                                        <select name="service_priority_relatorio" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1511,7 +1511,7 @@
                                     </div>
                                     <div class="priority-item" data-item="online">
                                         <span class="priority-label">Possibilidade de atendimento online</span>
-                                        <select name="service_priority_online" class="priority-select">
+                                        <select name="service_priority_online" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1524,7 +1524,7 @@
                                     </div>
                                     <div class="priority-item" data-item="presencial">
                                         <span class="priority-label">Existência de um espaço físico para atendimento presencial</span>
-                                        <select name="service_priority_presencial" class="priority-select">
+                                        <select name="service_priority_presencial" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1587,33 +1587,33 @@
                                 </div>
                             </div>
 
-                            <h4 style="margin-top: 2rem;">9. Se a opção escolhida for presencial, quanto tempo seria razoável para se deslocar até o escritório?</h4>
+                            <h4 class="required" style="margin-top: 2rem;">9. Se a opção escolhida for presencial, quanto tempo seria razoável para se deslocar até o escritório?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
-                                        <input type="radio" name="travel_time" value="ate-15min">
+                                        <input type="radio" name="travel_time" value="ate-15min" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Até 15 minutos</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="travel_time" value="ate-30min">
+                                        <input type="radio" name="travel_time" value="ate-30min" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Até 30 minutos</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="travel_time" value="ate-1h">
+                                        <input type="radio" name="travel_time" value="ate-1h" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Até 1 hora</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="travel_time" value="mais-1h">
+                                        <input type="radio" name="travel_time" value="mais-1h" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Mais de 1 hora</div>
@@ -1622,33 +1622,33 @@
                             </div>
                         </div>
 
-                            <h4 style="margin-top: 2rem;">10. Qual duração de atendimento você considera ideal?</h4>
+                            <h4 class="required" style="margin-top: 2rem;">10. Qual duração de atendimento você considera ideal?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
-                                        <input type="radio" name="session_duration" value="ate-30min">
+                                        <input type="radio" name="session_duration" value="ate-30min" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">até 30 minutos</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="session_duration" value="30min-1h">
+                                        <input type="radio" name="session_duration" value="30min-1h" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">De 30 minutos a 1 hora</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="session_duration" value="1h-1h30">
+                                        <input type="radio" name="session_duration" value="1h-1h30" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">De 1 hora a 1h30</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="session_duration" value="mais-1h30">
+                                        <input type="radio" name="session_duration" value="mais-1h30" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Mais de 1h30</div>
@@ -1657,26 +1657,26 @@
                                 </div>
                             </div>
 
-                            <h4 style="margin-top: 2rem;">11. Você (ou o idoso em questão) está acostumado(a) a participar de reuniões online (como Google Meet, Zoom etc.)?</h4>
+                            <h4 class="required" style="margin-top: 2rem;">11. Você (ou o idoso em questão) está acostumado(a) a participar de reuniões online (como Google Meet, Zoom etc.)?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
-                                        <input type="radio" name="online_experience" value="sim-frequentemente">
+                                        <input type="radio" name="online_experience" value="sim-frequentemente" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Sim, frequentemente</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="online_experience" value="sim-as-vezes">
+                                        <input type="radio" name="online_experience" value="sim-as-vezes" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Sim, às vezes</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="online_experience" value="nao">
+                                        <input type="radio" name="online_experience" value="nao" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Não</div>
@@ -1688,40 +1688,40 @@
 
                         <!-- Step 8: Final Questions & Contact -->
                         <div class="form-step" data-step="8">
-                            <h4>12. Na sua opinião, quanto vale um serviço que resolva suas tarefas digitais e financeiras com segurança e praticidade, em até 1 hora de atendimento?</h4>
+                            <h4 class="required">12. Na sua opinião, quanto vale um serviço que resolva suas tarefas digitais e financeiras com segurança e praticidade, em até 1 hora de atendimento?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
-                                        <input type="radio" name="single_service_price" value="ate-100">
+                                        <input type="radio" name="single_service_price" value="ate-100" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Até R$ 100,00</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="single_service_price" value="101-130">
+                                        <input type="radio" name="single_service_price" value="101-130" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">R$ 101,00 a R$ 130,00</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="single_service_price" value="131-160">
+                                        <input type="radio" name="single_service_price" value="131-160" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">R$ 131,00 a R$ 160,00</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="single_service_price" value="161-200">
+                                        <input type="radio" name="single_service_price" value="161-200" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">R$ 161,00 a R$ 200,00</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="single_service_price" value="acima-200">
+                                        <input type="radio" name="single_service_price" value="acima-200" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Acima de R$ 200,00</div>
@@ -1730,26 +1730,26 @@
                                 </div>
                             </div>
 
-                            <h4 style="margin-top: 2rem;">13. Se houvesse a opção de um plano mensal com consultas fixas, você contrataria?</h4>
+                            <h4 class="required" style="margin-top: 2rem;">13. Se houvesse a opção de um plano mensal com consultas fixas, você contrataria?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
-                                        <input type="radio" name="monthly_plan_interest" value="sim">
+                                        <input type="radio" name="monthly_plan_interest" value="sim" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Sim</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="monthly_plan_interest" value="talvez">
+                                        <input type="radio" name="monthly_plan_interest" value="talvez" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Talvez</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
-                                        <input type="radio" name="monthly_plan_interest" value="nao">
+                                        <input type="radio" name="monthly_plan_interest" value="nao" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
                                             <div class="option-title">Não</div>
@@ -1758,7 +1758,7 @@
                                 </div>
                             </div>
 
-                            <h4 style="margin-top: 2rem;">14. Pensando nos pacotes abaixo, qual faixa de valor você considera justa para cada um?</h4>
+                            <h4 class="required" style="margin-top: 2rem;">14. Pensando nos pacotes abaixo, qual faixa de valor você considera justa para cada um?</h4>
 
                             <div class="package-pricing">
                                 <div class="package-item">
@@ -1769,28 +1769,28 @@
                                     </ul>
                                     <div class="options-grid" style="margin-top: 1rem;">
                                         <label class="option-card">
-                                            <input type="radio" name="package1_price" value="ate-200">
+                                            <input type="radio" name="package1_price" value="ate-200" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Até R$ 200</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package1_price" value="201-240">
+                                            <input type="radio" name="package1_price" value="201-240" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 201 – R$ 240</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package1_price" value="241-300">
+                                            <input type="radio" name="package1_price" value="241-300" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 241 – R$ 300</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package1_price" value="acima-300">
+                                            <input type="radio" name="package1_price" value="acima-300" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Acima de R$ 300</div>
@@ -1808,28 +1808,28 @@
                                     </ul>
                                     <div class="options-grid" style="margin-top: 1rem;">
                                         <label class="option-card">
-                                            <input type="radio" name="package2_price" value="ate-300">
+                                            <input type="radio" name="package2_price" value="ate-300" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Até R$ 300</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package2_price" value="301-400">
+                                            <input type="radio" name="package2_price" value="301-400" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 301 – R$ 400</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package2_price" value="401-500">
+                                            <input type="radio" name="package2_price" value="401-500" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 401 – R$ 500</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package2_price" value="acima-500">
+                                            <input type="radio" name="package2_price" value="acima-500" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Acima de R$ 500</div>
@@ -1847,28 +1847,28 @@
                                     </ul>
                                     <div class="options-grid" style="margin-top: 1rem;">
                                         <label class="option-card">
-                                            <input type="radio" name="package3_price" value="ate-450">
+                                            <input type="radio" name="package3_price" value="ate-450" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Até R$ 450</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package3_price" value="451-540">
+                                            <input type="radio" name="package3_price" value="451-540" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 451 – R$ 540</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package3_price" value="541-650">
+                                            <input type="radio" name="package3_price" value="541-650" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">R$ 541 – R$ 650</div>
                                             </div>
                                         </label>
                                         <label class="option-card">
-                                            <input type="radio" name="package3_price" value="acima-650">
+                                            <input type="radio" name="package3_price" value="acima-650" required>
                                             <div class="option-content">
                                                 <div class="checkmark"></div>
                                                 <div class="option-title">Acima de R$ 650</div>
@@ -1884,7 +1884,10 @@
                                 <textarea name="additional_suggestions" rows="4" placeholder="Resposta aberta: Compartilhe suas ideias e sugestões..."></textarea>
                                 <small class="help">Sua opinião é muito importante para desenvolvermos o melhor serviço</small>
                             </div>
+                        </div>
 
+                        <!-- Step 9: Contact Information -->
+                        <div class="form-step" data-step="9">
                             <h4 style="margin-top: 2rem;">Como podemos entrar em contato?</h4>
 
                             <div class="form-group">
@@ -1971,7 +1974,7 @@
 
             // Multi-step form functionality
             let currentStep = 1;
-            const totalSteps = 8;
+            const totalSteps = 9;
             let sessionId = null;
             let autoSaveTimeout = null;
 
@@ -2082,7 +2085,6 @@
                 
                 if (currentStep === totalSteps) {
                     nextBtn.style.display = 'none';
-                    formNavigation.style.display = 'none';
                 } else {
                     nextBtn.style.display = 'inline-flex';
                     formNavigation.style.display = 'flex';
@@ -2116,6 +2118,12 @@
                     } else if (input.tagName.toLowerCase() === 'select' && input.closest('.priority-ranking')) {
                         if (!input.value.trim()) {
                             showValidationError('Por favor, defina a prioridade para todos os itens obrigatórios.');
+                            input.focus();
+                            return false;
+                        }
+                    } else if (input.tagName.toLowerCase() === 'select' && input.closest('.service-priorities')) {
+                        if (!input.value.trim()) {
+                            showValidationError('Por favor, defina a prioridade para todos os aspectos fundamentais do serviço.');
                             input.focus();
                             return false;
                         }
