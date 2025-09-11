@@ -77,6 +77,8 @@
         .nav-menu a {
             color: white;
             text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
             transition: color 0.3s ease;
         }
 
@@ -346,6 +348,13 @@
         .form-step h4.required::after {
             content: " *";
             color: #e74c3c;
+        }
+
+        .required-note {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-style: italic;
+            margin: 0.5rem 0 1.5rem 0;
         }
 
         .input-wrapper {
@@ -902,8 +911,10 @@
         }
 
         .priority-select {
-            min-width: 160px;
-            padding: 8px 12px;
+            min-width: 80px;
+            max-width: 150px;
+            width: 120px;
+            padding: 6px 8px;
             border: 1px solid #ced4da;
             border-radius: 6px;
             background: white;
@@ -965,7 +976,7 @@
                     <ul class="nav-menu" id="navMenu">
                         <li><a href="#home">Início</a></li>
                         <li><a href="#services">Serviços</a></li>
-                        <li><a href="#plans">Planos</a></li>
+                        <!-- <li><a href="#plans">Planos</a></li> -->
                         <li><a href="#pesquisa">Pesquisa</a></li>
                     </ul>
                     <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
@@ -1023,7 +1034,8 @@
         </div>
     </section>
 
-    <!-- Plans Section -->
+    <!-- Plans Section - COMMENTED OUT FOR NOW - UNCOMMENT WHEN READY TO USE -->
+    <!--
     <section id="plans" class="plans">
         <div class="container">
             <h2 class="section-title">Nossos Planos</h2>
@@ -1066,6 +1078,7 @@
             </div>
         </div>
     </section>
+    -->
 
     <!-- Contact Form Section -->
     <section id="pesquisa" class="contact">
@@ -1100,6 +1113,7 @@
                         <!-- Step 1: Respondent Type -->
                         <div class="form-step active" data-step="1">
                             <h4 class="required">1. Você responde essa pesquisa como:</h4>
+                            <p class="required-note">* Campos obrigatórios</p>
 
                             <div class="form-group">
                                 <div class="options-grid">
@@ -1308,14 +1322,14 @@
 
                         <!-- Step 4: Priority Ranking -->
                         <div class="form-step" data-step="4">
-                            <h4>5. Em ordem de prioridade, indique o que você considera mais urgente ter apoio:</h4>
+                            <h4 class="required">5. Em ordem de prioridade, indique o que você considera mais urgente ter apoio:</h4>
                             <p style="color: #6c757d; margin-bottom: 1.5rem;">(1 = mais importante, 6 = menos importante)</p>
 
                             <div class="form-group priority-ranking">
                                 <div class="priority-items">
                                     <div class="priority-item" data-item="emprestimos">
                                         <span class="priority-label">Ajuda na avaliação de serviços para contratação de empréstimos</span>
-                                        <select name="priority_emprestimos" class="priority-select">
+                                        <select name="priority_emprestimos" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1327,7 +1341,7 @@
                                     </div>
                                     <div class="priority-item" data-item="gov_inss">
                                         <span class="priority-label">gov.br / INSS</span>
-                                        <select name="priority_gov_inss" class="priority-select">
+                                        <select name="priority_gov_inss" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1339,7 +1353,7 @@
                                     </div>
                                     <div class="priority-item" data-item="documentos">
                                         <span class="priority-label">Emissão de documentos online</span>
-                                        <select name="priority_documentos" class="priority-select">
+                                        <select name="priority_documentos" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1351,7 +1365,7 @@
                                     </div>
                                     <div class="priority-item" data-item="viagens">
                                         <span class="priority-label">Passagens e viagens</span>
-                                        <select name="priority_viagens" class="priority-select">
+                                        <select name="priority_viagens" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1363,7 +1377,7 @@
                                     </div>
                                     <div class="priority-item" data-item="digitais">
                                         <span class="priority-label">Acessos digitais (banco, aplicativos)</span>
-                                        <select name="priority_digitais" class="priority-select">
+                                        <select name="priority_digitais" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1375,7 +1389,7 @@
                                     </div>
                                     <div class="priority-item" data-item="pagamentos">
                                         <span class="priority-label">Pagamento de contas</span>
-                                        <select name="priority_pagamentos" class="priority-select">
+                                        <select name="priority_pagamentos" class="priority-select" required>
                                             <option value="">Prioridade</option>
                                             <option value="1">1 - Mais importante</option>
                                             <option value="2">2</option>
@@ -1643,7 +1657,7 @@
                                 </div>
                             </div>
 
-                            <h4 style="margin-top: 2rem;">11. Você está acostumado(a) a participar de reuniões online (como Google Meet, Zoom etc.)?</h4>
+                            <h4 style="margin-top: 2rem;">11. Você (ou o idoso em questão) está acostumado(a) a participar de reuniões online (como Google Meet, Zoom etc.)?</h4>
 
                             <div class="form-group">
                                 <div class="options-grid">
@@ -1875,7 +1889,11 @@
 
                             <div class="form-group">
                                 <label class="required">E-mail para contato:</label>
-                                <input type="email" name="email" required placeholder="seu@email.com">
+                                <input type="email" name="email" required placeholder="seu@email.com" 
+                                       title="Por favor, insira um endereço de e-mail válido"
+                                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                                       oninvalid="this.setCustomValidity('Por favor, insira um e-mail válido (exemplo: seu@email.com)')"
+                                       oninput="this.setCustomValidity('')">
                                 <small class="help">Usaremos este e-mail para avisos e novidades sobre o SOS Sênior</small>
                             </div>
 
@@ -1936,7 +1954,6 @@
                     <div class="footer-section">
                         <h3>Contato</h3>
                         <p>Email: contato@sossenior.com.br</p>
-                        <p>WhatsApp: (11) 99999-9999</p>
                     </div>
                 </div>
                 <p>&copy; 2025 SOS Sênior. Todos os direitos reservados.</p>
@@ -2087,12 +2104,18 @@
                         }
                     } else if (input.type === 'email') {
                         if (!input.value.trim()) {
-                            showValidationError('Por favor, preencha o e-mail.');
+                            showValidationError('Por favor, preencha o campo de e-mail. Este campo é obrigatório.');
                             input.focus();
                             return false;
                         }
                         if (!isValidEmail(input.value)) {
-                            showValidationError('Por favor, insira um e-mail válido.');
+                            showValidationError('Por favor, insira um e-mail válido (exemplo: seu@email.com).');
+                            input.focus();
+                            return false;
+                        }
+                    } else if (input.tagName.toLowerCase() === 'select' && input.closest('.priority-ranking')) {
+                        if (!input.value.trim()) {
+                            showValidationError('Por favor, defina a prioridade para todos os itens obrigatórios.');
                             input.focus();
                             return false;
                         }
