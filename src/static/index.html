@@ -46,6 +46,26 @@
         .logo {
             font-size: 1.8rem;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Mobile logo adjustments */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem !important;
+            }
+
+            .logo img {
+                height: 64px !important;
+            }
         }
 
         .nav-menu {
@@ -322,7 +342,8 @@
             line-height: 1.4;
         }
 
-        .form-group.required label::after {
+        .form-group.required > label::after,
+        .form-step h4.required::after {
             content: " *";
             color: #e74c3c;
         }
@@ -371,7 +392,7 @@
             background: #f8f9fa;
             border: 2px solid #e9ecef;
             border-radius: 12px;
-            padding: 1rem 1.5rem;
+            padding: 0.8rem 1.2rem;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
@@ -398,8 +419,9 @@
 
         .option-card .checkmark {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
+            top: 50%;
+            right: 0.8rem;
+            transform: translateY(-50%);
             width: 20px;
             height: 20px;
             border: 2px solid #ced4da;
@@ -425,7 +447,7 @@
 
         .option-content {
             position: relative;
-            padding-right: 2.5rem;
+            padding-right: 2rem;
         }
 
         .option-title {
@@ -676,7 +698,7 @@
             }
 
             .option-card {
-                padding: 0.8rem 1rem;
+                padding: 0.6rem 0.8rem;
             }
 
             .option-title {
@@ -832,6 +854,102 @@
         .message.show {
             display: block;
         }
+
+        /* Button area message */
+        .button-message {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .button-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .button-message.show {
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Priority Ranking Styles */
+        .priority-ranking .priority-items,
+        .service-priorities .priority-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .priority-label {
+            flex: 1;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .priority-select {
+            min-width: 160px;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .priority-select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+        }
+
+        /* Package Pricing Styles */
+        .package-pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .package-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .package-item h5 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive adjustments for priority items */
+        @media (max-width: 768px) {
+            .priority-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+
+            .priority-select {
+                min-width: auto;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -839,13 +957,16 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo">SOS Sênior</div>
+                <div class="logo">
+                    <img src="/assets/icon.png" alt="SOS Sênior Logo">
+                    <span>SOS Sênior</span>
+                </div>
                 <nav>
                     <ul class="nav-menu" id="navMenu">
                         <li><a href="#home">Início</a></li>
                         <li><a href="#services">Serviços</a></li>
                         <li><a href="#plans">Planos</a></li>
-                        <li><a href="#contact">Contato</a></li>
+                        <li><a href="#pesquisa">Pesquisa</a></li>
                     </ul>
                     <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
                 </nav>
@@ -858,8 +979,8 @@
         <div class="container">
             <h1>SOS Sênior</h1>
             <p>Soluções que Organizam sua Semana. Oferecemos suporte prático, seguro e acolhedor para idosos e familiares, garantindo que nunca enfrentem sozinhos os desafios do mundo digital e das burocracias do dia a dia.</p>
-            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Interessou? Responda as perguntas abaixo e seja um dos primeiros a ser informado quando o serviço estiver disponível!</p>
-            <a href="#contact" class="cta-button">Responder Pesquisa</a>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); font-weight: 600; color: #ffffff;">Interessou? Responda as perguntas abaixo e seja um dos primeiros a ser informado quando o serviço estiver disponível!</p>
+            <a href="#pesquisa" class="cta-button">Responder Pesquisa</a>
         </div>
     </section>
 
@@ -915,7 +1036,7 @@
                         <li>Atendimento presencial ou online</li>
                         <li>Ideal para demandas pontuais</li>
                     </ul>
-                    <a href="#contact" class="cta-button">Solicitar Informações</a>
+                    <a href="#pesquisa" class="cta-button">Solicitar Informações</a>
                 </div>
                 <div class="plan-card featured">
                     <h3 class="plan-title">Plano Conforto</h3>
@@ -925,7 +1046,7 @@
                         <li>Suporte rápido via WhatsApp</li>
                         <li>Acompanhamento semanal</li>
                     </ul>
-                    <a href="#contact" class="cta-button">Solicitar Informações</a>
+                    <a href="#pesquisa" class="cta-button">Solicitar Informações</a>
                 </div>
                 <div class="plan-card">
                     <h3 class="plan-title">Plano Familiar</h3>
@@ -935,7 +1056,7 @@
                         <li>Relatório consolidado mensal</li>
                         <li>Histórico digital em nuvem</li>
                     </ul>
-                    <a href="#contact" class="cta-button">Solicitar Informações</a>
+                    <a href="#pesquisa" class="cta-button">Solicitar Informações</a>
                 </div>
             </div>
             <div style="text-align: center; margin-top: 2rem;">
@@ -947,21 +1068,21 @@
     </section>
 
     <!-- Contact Form Section -->
-    <section id="contact" class="contact">
+    <section id="pesquisa" class="contact">
         <div class="container">
             <h2 class="section-title">Pesquisa de Interesse</h2>
             <div style="text-align: center; margin-bottom: 3rem;">
-                <p style="font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.2rem; color: #ffffff; max-width: 800px; margin: 0 auto; text-shadow: 1px 1px 3px rgba(0,0,0,0.7); font-weight: 600;">
                     <strong>Interessou? Responda as perguntas abaixo e seja um dos primeiros a ser informado quando o serviço estiver disponível!</strong>
                 </p>
-                <p style="font-size: 1rem; color: #888; margin-top: 1rem;">
+                <p style="font-size: 1rem; color: #f0f0f0; margin-top: 1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.6); font-weight: 500;">
                     Suas respostas nos ajudarão a entender melhor suas necessidades e desenvolver o melhor serviço para você.
                 </p>
             </div>
             <div class="form-container">
                 <div class="form-header">
                     <h3>Pesquisa de Interesse - SOS Sênior</h3>
-                    <p>Suas respostas nos ajudarão a criar o melhor serviço para você</p>
+                    <p>Suas respostas nos ajudarão a criar o melhor serviço para você. Leva menos de 10 minutos!</p>
                 </div>
 
                 <div class="form-content">
@@ -970,237 +1091,790 @@
                     </div>
 
                     <div class="step-indicator">
-                        <span id="stepIndicator">Etapa 1 de 5</span>
+                        <span id="stepIndicator">Etapa 1 de 8</span>
                     </div>
 
                     <div id="message" class="message"></div>
 
                     <form id="contactForm" aria-labelledby="contactFormTitle">
-                        <!-- Step 1: Demographics -->
+                        <!-- Step 1: Respondent Type -->
                         <div class="form-step active" data-step="1">
-                            <h4>👋 Conte-nos um pouco sobre você</h4>
+                            <h4 class="required">1. Você responde essa pesquisa como:</h4>
 
-                            <div class="form-group required">
-                                <label>Você responde como:</label>
+                            <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
                                         <input type="radio" name="respondent_type" value="idoso" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">👴 Idoso</div>
-                                            <div class="option-description">Sou a pessoa que utilizaria o serviço</div>
+                                            <div class="option-title">Idoso</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="radio" name="respondent_type" value="familiar" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">👨‍👩‍👧‍👦 Familiar</div>
-                                            <div class="option-description">Respondo por um familiar que utilizaria o serviço</div>
+                                            <div class="option-title">Familiar de idoso</div>
+                                            <div class="option-description">ex.: filho, neto, cônjuge</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="respondent_type" value="cuidador" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Cuidador(a) profissional de idoso</div>
+                                </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="respondent_type" value="amigo_vizinho" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Amigo(a) / vizinho(a) próximo(a) de idoso</div>
+                            </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="respondent_type" value="profissional_saude" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Profissional de saúde</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="respondent_type" value="outros" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Outros</div>
+                                        </div>
+                                    </label>
+                                </div>
+                                </div>
+
+                            <div class="form-group">
+                                <div style="background: #f0f8ff; border: 1px solid #3498db; border-radius: 8px; padding: 1rem; margin-top: 1.5rem;">
+                                    <p style="color: #2c3e50; font-size: 0.95rem; line-height: 1.4; margin: 0;">
+                                        <strong>Caso você não seja idoso e não tenha vínculo direto com idosos:</strong><br>
+                                        Pedimos que continue respondendo ao questionário considerando a realidade que você observa na sociedade e o que acredita fazer sentido para a rotina e necessidades das pessoas idosas. Sua visão também é muito importante para este estudo!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Demographics -->
+                        <div class="form-step" data-step="2">
+                            <h4 class="required">2. Qual a sua faixa etária?</h4>
+
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="age_range" value="30-45" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">30–45 anos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="age_range" value="46-59" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">46–59 anos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="age_range" value="60-69" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">60–69 anos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="age_range" value="70-79" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">70–79 anos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="age_range" value="80+" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">80 anos ou mais</div>
                                         </div>
                                     </label>
                                 </div>
                             </div>
 
-                            <div class="form-row">
-                                <div class="form-group required">
-                                    <label>Faixa etária:</label>
-                                    <select name="age_range" required>
-                                        <option value="">Selecione sua faixa etária</option>
-                                        <option value="30-45">30–45 anos</option>
-                                        <option value="46-59">46–59 anos</option>
-                                        <option value="60-69">60–69 anos</option>
-                                        <option value="70-79">70–79 anos</option>
-                                        <option value="80+">80 anos ou mais</option>
-                                    </select>
-                                </div>
+                            <h4 class="required" style="margin-top: 2rem;">3. Qual a sua faixa de renda familiar mensal?</h4>
 
-                                <div class="form-group required">
-                                    <label>Faixa de renda familiar:</label>
-                                    <select name="income_range" required>
-                                        <option value="">Selecione</option>
-                                        <option value="ate-3000">Até R$ 3.000</option>
-                                        <option value="3001-6000">R$ 3.001 a R$ 6.000</option>
-                                        <option value="6001-10000">R$ 6.001 a R$ 10.000</option>
-                                        <option value="10001-15000">R$ 10.001 a R$ 15.000</option>
-                                        <option value="acima-15000">Acima de R$ 15.000</option>
-                                        <option value="nao-informar">Prefiro não informar</option>
-                                    </select>
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="income_range" value="ate-3000" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Até R$ 3.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="income_range" value="3001-6000" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 3.001 a R$ 6.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="income_range" value="6001-10000" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 6.001 a R$ 10.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="income_range" value="10001-15000" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 10.001 a R$ 15.000</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="income_range" value="acima-15000" required>
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Acima de R$ 15.000</div>
+                                        </div>
+                                    </label>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Step 2: Difficulties -->
-                        <div class="form-step" data-step="2">
-                            <h4>🤔 Quais tarefas já foram difíceis de resolver?</h4>
+                        <!-- Step 3: Difficult Tasks -->
+                        <div class="form-step" data-step="3">
+                            <h4>4. Quais dessas tarefas você ou seu familiar já tiveram dificuldade para resolver?</h4>
+                            <p style="color: #6c757d; margin-bottom: 1.5rem;">(Marque todas que se aplicam)</p>
 
                             <div class="form-group">
-                                <label>Selecione todas as situações que se aplicam:</label>
                                 <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="checkbox" name="difficult_tasks" value="documentos_online">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Emissão de documentos online</div>
+                                            <div class="option-description">certidões, segundas vias</div>
+                                        </div>
+                                    </label>
                                     <label class="option-card">
                                         <input type="checkbox" name="difficult_tasks" value="pagamento_contas">
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">💳 Pagamento de contas</div>
-                                            <div class="option-description">Boletos, cartão, transferências bancárias</div>
+                                            <div class="option-title">Pagamento de contas e boletos</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="checkbox" name="difficult_tasks" value="gov_inss">
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">🏛️ Gov.br / INSS</div>
-                                            <div class="option-description">Serviços governamentais online</div>
-                                        </div>
-                                    </label>
-                                    <label class="option-card">
-                                        <input type="checkbox" name="difficult_tasks" value="documentos_online">
-                                        <div class="option-content">
-                                            <div class="checkmark"></div>
-                                            <div class="option-title">📄 Documentos online</div>
-                                            <div class="option-description">CPF, RG, certidões digitais</div>
+                                            <div class="option-title">Uso de gov.br ou INSS</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="checkbox" name="difficult_tasks" value="viagens">
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">✈️ Viagens</div>
-                                            <div class="option-description">Passagens, reservas de hotéis</div>
+                                            <div class="option-title">Compra de passagens e reservas de viagem</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="checkbox" name="difficult_tasks" value="aplicativos">
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">📱 Apps bancários</div>
-                                            <div class="option-description">Internet banking, PIX, aplicativos</div>
+                                            <div class="option-title">Acesso a aplicativos de banco ou convênios médicos</div>
+                                </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="checkbox" name="difficult_tasks" value="nenhuma">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Nenhuma das alternativas</div>
                                         </div>
                                     </label>
-                                </div>
                             </div>
+                        </div>
 
                             <div class="form-group">
-                                <label>Outras dificuldades (opcional):</label>
-                                <input type="text" name="other_task" placeholder="Descreva outras situações...">
+                                <label>Outros (opcional):</label>
+                                <input type="text" name="other_task" placeholder="Descreva outras dificuldades...">
                                 <small class="help">Conte sobre outras situações que foram desafiadoras</small>
                             </div>
                         </div>
 
-                        <!-- Step 3: Urgency -->
-                        <div class="form-step" data-step="3">
-                            <h4>⏰ Qual a urgência para resolver essas questões?</h4>
+                        <!-- Step 4: Priority Ranking -->
+                        <div class="form-step" data-step="4">
+                            <h4>5. Em ordem de prioridade, indique o que você considera mais urgente ter apoio:</h4>
+                            <p style="color: #6c757d; margin-bottom: 1.5rem;">(1 = mais importante, 6 = menos importante)</p>
+
+                            <div class="form-group priority-ranking">
+                                <div class="priority-items">
+                                    <div class="priority-item" data-item="emprestimos">
+                                        <span class="priority-label">Ajuda na avaliação de serviços para contratação de empréstimos</span>
+                                        <select name="priority_emprestimos" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="gov_inss">
+                                        <span class="priority-label">gov.br / INSS</span>
+                                        <select name="priority_gov_inss" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="documentos">
+                                        <span class="priority-label">Emissão de documentos online</span>
+                                        <select name="priority_documentos" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="viagens">
+                                        <span class="priority-label">Passagens e viagens</span>
+                                        <select name="priority_viagens" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="digitais">
+                                        <span class="priority-label">Acessos digitais (banco, aplicativos)</span>
+                                        <select name="priority_digitais" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="pagamentos">
+                                        <span class="priority-label">Pagamento de contas</span>
+                                        <select name="priority_pagamentos" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="form-group">
-                                <label>Nível de urgência:</label>
-                                <div class="options-grid">
-                                    <label class="option-card">
-                                        <input type="radio" name="urgency_level" value="muito-urgente">
-                                        <div class="option-content">
-                                            <div class="checkmark"></div>
-                                            <div class="option-title">🚨 Muito urgente</div>
-                                            <div class="option-description">Preciso resolver nos próximos dias</div>
-                                        </div>
-                                    </label>
-                                    <label class="option-card">
-                                        <input type="radio" name="urgency_level" value="urgente">
-                                        <div class="option-content">
-                                            <div class="checkmark"></div>
-                                            <div class="option-title">⚡ Urgente</div>
-                                            <div class="option-description">Nas próximas semanas</div>
-                                        </div>
-                                    </label>
-                                    <label class="option-card">
-                                        <input type="radio" name="urgency_level" value="moderado">
-                                        <div class="option-content">
-                                            <div class="checkmark"></div>
-                                            <div class="option-title">📅 Moderado</div>
-                                            <div class="option-description">Nos próximos meses</div>
-                                        </div>
-                                    </label>
-                                    <label class="option-card">
-                                        <input type="radio" name="urgency_level" value="baixo">
-                                        <div class="option-content">
-                                            <div class="checkmark"></div>
-                                            <div class="option-title">🌱 Baixo</div>
-                                            <div class="option-description">Quando possível, sem pressa</div>
-                                        </div>
-                                    </label>
+                                <label>Outros (opcional):</label>
+                                <div class="priority-item" data-item="outros">
+                                    <input type="text" name="priority_outros_desc" placeholder="Descreva outra prioridade..." style="margin-bottom: 0.5rem;">
+                                    <select name="priority_outros" class="priority-select">
+                                        <option value="">Prioridade</option>
+                                        <option value="1">1 - Mais importante</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6 - Menos importante</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Step 4: Interest -->
-                        <div class="form-step" data-step="4">
-                            <h4>💭 Sobre o serviço SOS Sênior</h4>
+                        <!-- Step 5: Service Interest -->
+                        <div class="form-step" data-step="5">
+                            <h4 class="required">6. Se houvesse um escritório especializado onde você agenda um horário e resolve essas tarefas rapidamente e com segurança, você utilizaria?</h4>
 
-                            <div class="form-group required">
-                                <label>Se existisse o serviço, você utilizaria?</label>
+                            <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
                                         <input type="radio" name="would_use_service" value="sim" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">✅ Sim</div>
-                                            <div class="option-description">Tenho interesse em utilizar</div>
+                                            <div class="option-title">Sim</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="radio" name="would_use_service" value="talvez" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">🤔 Talvez</div>
-                                            <div class="option-description">Dependeria de mais informações</div>
+                                            <div class="option-title">Talvez</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="radio" name="would_use_service" value="nao" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">❌ Não</div>
-                                            <div class="option-description">Não tenho interesse</div>
+                                            <div class="option-title">Não</div>
                                         </div>
                                     </label>
                                 </div>
+                                </div>
                             </div>
 
-                            <div class="form-group required">
-                                <label>Como prefere ser atendido?</label>
+                        <!-- Step 6: Service Priorities -->
+                        <div class="form-step" data-step="6">
+                            <h4>7. Em ordem de prioridade, o que você julga fundamental na contratação do serviço?</h4>
+                            <p style="color: #6c757d; margin-bottom: 1.5rem;">(1 = mais importante, 7 = menos importante)</p>
+
+                            <div class="form-group service-priorities">
+                                <div class="priority-items">
+                                    <div class="priority-item" data-item="atendimento">
+                                        <span class="priority-label">Atendimento humanizado e paciente</span>
+                                        <select name="service_priority_atendimento" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="seguranca">
+                                        <span class="priority-label">Segurança dos dados pessoais</span>
+                                        <select name="service_priority_seguranca" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="espaco">
+                                        <span class="priority-label">Espaço físico acessível e confortável</span>
+                                        <select name="service_priority_espaco" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="relatorio">
+                                        <span class="priority-label">Relatório de tudo que foi resolvido</span>
+                                        <select name="service_priority_relatorio" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="online">
+                                        <span class="priority-label">Possibilidade de atendimento online</span>
+                                        <select name="service_priority_online" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                    <div class="priority-item" data-item="presencial">
+                                        <span class="priority-label">Existência de um espaço físico para atendimento presencial</span>
+                                        <select name="service_priority_presencial" class="priority-select">
+                                            <option value="">Prioridade</option>
+                                            <option value="1">1 - Mais importante</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7 - Menos importante</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Outros (opcional):</label>
+                                <div class="priority-item" data-item="outros_service">
+                                    <input type="text" name="service_priority_outros_desc" placeholder="Descreva outro aspecto fundamental..." style="margin-bottom: 0.5rem;">
+                                    <select name="service_priority_outros" class="priority-select">
+                                        <option value="">Prioridade</option>
+                                        <option value="1">1 - Mais importante</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7 - Menos importante</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 7: Access Preferences -->
+                        <div class="form-step" data-step="7">
+                            <h4 class="required">8. Qual forma de acesso ao serviço você preferiria?</h4>
+
+                            <div class="form-group">
                                 <div class="options-grid">
                                     <label class="option-card">
                                         <input type="radio" name="preferred_access" value="presencial" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">🏠 Presencial</div>
-                                            <div class="option-description">Preferência por atendimento em casa</div>
+                                            <div class="option-title">Atendimento presencial</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="radio" name="preferred_access" value="online" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">💻 Online</div>
-                                            <div class="option-description">Video chamada (Meet, Zoom, WhatsApp)</div>
+                                            <div class="option-title">Atendimento online</div>
+                                            <div class="option-description">Google Meet, Zoom etc.</div>
                                         </div>
                                     </label>
                                     <label class="option-card">
                                         <input type="radio" name="preferred_access" value="indiferente" required>
                                         <div class="option-content">
                                             <div class="checkmark"></div>
-                                            <div class="option-title">🤷 Indiferente</div>
-                                            <div class="option-description">Tanto faz, o que for mais conveniente</div>
+                                            <div class="option-title">Indiferente</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">9. Se a opção escolhida for presencial, quanto tempo seria razoável para se deslocar até o escritório?</h4>
+
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="travel_time" value="ate-15min">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Até 15 minutos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="travel_time" value="ate-30min">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Até 30 minutos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="travel_time" value="ate-1h">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Até 1 hora</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="travel_time" value="mais-1h">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Mais de 1 hora</div>
+                                        </div>
+                                    </label>
+                            </div>
+                        </div>
+
+                            <h4 style="margin-top: 2rem;">10. Qual duração de atendimento você considera ideal?</h4>
+
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="session_duration" value="ate-30min">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">até 30 minutos</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="session_duration" value="30min-1h">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">De 30 minutos a 1 hora</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="session_duration" value="1h-1h30">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">De 1 hora a 1h30</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="session_duration" value="mais-1h30">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Mais de 1h30</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">11. Você está acostumado(a) a participar de reuniões online (como Google Meet, Zoom etc.)?</h4>
+
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="online_experience" value="sim-frequentemente">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Sim, frequentemente</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="online_experience" value="sim-as-vezes">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Sim, às vezes</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="online_experience" value="nao">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Não</div>
                                         </div>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Step 5: Contact -->
-                        <div class="form-step" data-step="5">
-                            <h4>📞 Como podemos entrar em contato?</h4>
+                        <!-- Step 8: Final Questions & Contact -->
+                        <div class="form-step" data-step="8">
+                            <h4>12. Na sua opinião, quanto vale um serviço que resolva suas tarefas digitais e financeiras com segurança e praticidade, em até 1 hora de atendimento?</h4>
 
-                            <div class="form-group required">
-                                <label>E-mail para contato:</label>
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="single_service_price" value="ate-100">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Até R$ 100,00</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="single_service_price" value="101-130">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 101,00 a R$ 130,00</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="single_service_price" value="131-160">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 131,00 a R$ 160,00</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="single_service_price" value="161-200">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">R$ 161,00 a R$ 200,00</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="single_service_price" value="acima-200">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Acima de R$ 200,00</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">13. Se houvesse a opção de um plano mensal com consultas fixas, você contrataria?</h4>
+
+                            <div class="form-group">
+                                <div class="options-grid">
+                                    <label class="option-card">
+                                        <input type="radio" name="monthly_plan_interest" value="sim">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Sim</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="monthly_plan_interest" value="talvez">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Talvez</div>
+                                        </div>
+                                    </label>
+                                    <label class="option-card">
+                                        <input type="radio" name="monthly_plan_interest" value="nao">
+                                        <div class="option-content">
+                                            <div class="checkmark"></div>
+                                            <div class="option-title">Não</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">14. Pensando nos pacotes abaixo, qual faixa de valor você considera justa para cada um?</h4>
+
+                            <div class="package-pricing">
+                                <div class="package-item">
+                                    <h5>Pacote I - Ideal para quem tem demandas pontuais de baixa complexidade</h5>
+                                    <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #6c757d; font-size: 0.9rem;">
+                                        <li>2 consultas de 1h/mês</li>
+                                        <li>Relatório simplificado</li>
+                                    </ul>
+                                    <div class="options-grid" style="margin-top: 1rem;">
+                                        <label class="option-card">
+                                            <input type="radio" name="package1_price" value="ate-200">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Até R$ 200</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package1_price" value="201-240">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 201 – R$ 240</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package1_price" value="241-300">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 241 – R$ 300</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package1_price" value="acima-300">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Acima de R$ 300</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="package-item" style="margin-top: 2rem;">
+                                    <h5>Pacote II - Ideal para quem precisa de acompanhamento semanal e múltiplas tarefas</h5>
+                                    <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #6c757d; font-size: 0.9rem;">
+                                        <li>4 consultas de 1h/mês</li>
+                                        <li>Relatório detalhado para familiares</li>
+                                        <li>Suporte rápido via WhatsApp (dúvidas simples)</li>
+                                    </ul>
+                                    <div class="options-grid" style="margin-top: 1rem;">
+                                        <label class="option-card">
+                                            <input type="radio" name="package2_price" value="ate-300">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Até R$ 300</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package2_price" value="301-400">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 301 – R$ 400</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package2_price" value="401-500">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 401 – R$ 500</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package2_price" value="acima-500">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Acima de R$ 500</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="package-item" style="margin-top: 2rem;">
+                                    <h5>Pacote III - Ideal para famílias que desejam acompanhamento contínuo e mais completo</h5>
+                                    <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #6c757d; font-size: 0.9rem;">
+                                        <li>6 consultas de 1h/mês, compartilhadas com até 2 idosos</li>
+                                        <li>Relatório consolidado mensal para a família</li>
+                                        <li>Histórico digital em nuvem</li>
+                                    </ul>
+                                    <div class="options-grid" style="margin-top: 1rem;">
+                                        <label class="option-card">
+                                            <input type="radio" name="package3_price" value="ate-450">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Até R$ 450</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package3_price" value="451-540">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 451 – R$ 540</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package3_price" value="541-650">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">R$ 541 – R$ 650</div>
+                                            </div>
+                                        </label>
+                                        <label class="option-card">
+                                            <input type="radio" name="package3_price" value="acima-650">
+                                            <div class="option-content">
+                                                <div class="checkmark"></div>
+                                                <div class="option-title">Acima de R$ 650</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">15. Se pudesse sugerir mais algum serviço que gostaria de resolver em uma consulta desse tipo, qual seria?</h4>
+
+                            <div class="form-group">
+                                <textarea name="additional_suggestions" rows="4" placeholder="Resposta aberta: Compartilhe suas ideias e sugestões..."></textarea>
+                                <small class="help">Sua opinião é muito importante para desenvolvermos o melhor serviço</small>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">Como podemos entrar em contato?</h4>
+
+                            <div class="form-group">
+                                <label class="required">E-mail para contato:</label>
                                 <input type="email" name="email" required placeholder="seu@email.com">
                                 <small class="help">Usaremos este e-mail para avisos e novidades sobre o SOS Sênior</small>
                             </div>
@@ -1216,27 +1890,24 @@
                                     <label>Preferência de notificação:</label>
                                     <select name="notification_preference">
                                         <option value="">Como prefere ser notificado?</option>
-                                        <option value="email">📧 E-mail</option>
-                                        <option value="whatsapp">📱 WhatsApp</option>
-                                        <option value="ambos">📧📱 E-mail e WhatsApp</option>
+                                        <option value="email">E-mail</option>
+                                        <option value="whatsapp">WhatsApp</option>
+                                        <option value="ambos">E-mail e WhatsApp</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <label>Sugestões ou comentários (opcional):</label>
-                                <textarea name="additional_suggestions" rows="4" placeholder="Compartilhe suas ideias, sugestões ou qualquer comentário sobre o serviço..."></textarea>
-                                <small class="help">Sua opinião é muito importante para desenvolvermos o melhor serviço</small>
-                            </div>
-
                             <button type="submit" class="submit-btn">
-                                🚀 Enviar Pesquisa
+                                Enviar Pesquisa
                             </button>
 
                             <div style="text-align: center; margin-top: 1.5rem;">
-                                <small class="help">🔒 Suas informações são confidenciais e serão usadas apenas para desenvolvimento do SOS Sênior.</small>
+                                <small class="help">Suas informações são confidenciais e serão usadas apenas para desenvolvimento do SOS Sênior.</small>
                             </div>
                         </div>
+
+                        <!-- Error message area -->
+                        <div id="buttonMessage" class="button-message"></div>
 
                         <!-- Navigation -->
                         <div class="form-navigation" id="formNavigation">
@@ -1267,12 +1938,6 @@
                         <p>Email: contato@sossenior.com.br</p>
                         <p>WhatsApp: (11) 99999-9999</p>
                     </div>
-                    <div class="footer-section">
-                        <h3>Serviços</h3>
-                        <p>Assistência Digital</p>
-                        <p>Suporte Burocrático</p>
-                        <p>Organização de Rotina</p>
-                    </div>
                 </div>
                 <p>&copy; 2025 SOS Sênior. Todos os direitos reservados.</p>
             </div>
@@ -1289,7 +1954,9 @@
 
             // Multi-step form functionality
             let currentStep = 1;
-            const totalSteps = 5;
+            const totalSteps = 8;
+            let sessionId = null;
+            let autoSaveTimeout = null;
 
             const steps = document.querySelectorAll('.form-step');
             const nextBtn = document.getElementById('nextBtn');
@@ -1298,9 +1965,23 @@
             const stepIndicator = document.getElementById('stepIndicator');
             const formNavigation = document.getElementById('formNavigation');
 
+            // Generate or retrieve session ID
+            function getOrCreateSessionId() {
+                let storedSessionId = localStorage.getItem('sossenior_session_id');
+                if (!storedSessionId) {
+                    storedSessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('sossenior_session_id', storedSessionId);
+                }
+                return storedSessionId;
+            }
+
             // Initialize form
+            sessionId = getOrCreateSessionId();
             updateProgress();
             updateNavigation();
+            
+            // Try to restore previous data
+            restoreFormData();
 
             // Option card selection
             document.addEventListener('click', (e) => {
@@ -1327,6 +2008,9 @@
             // Next button
             nextBtn.addEventListener('click', () => {
                 if (validateCurrentStep()) {
+                    // Auto-save before moving to next step
+                    autoSaveFormData();
+                    
                     if (currentStep < totalSteps) {
                         currentStep++;
                         showStep(currentStep);
@@ -1339,6 +2023,9 @@
             // Previous button
             prevBtn.addEventListener('click', () => {
                 if (currentStep > 1) {
+                    // Auto-save before moving to previous step
+                    autoSaveFormData();
+                    
                     currentStep--;
                     showStep(currentStep, 'prev');
                     updateProgress();
@@ -1426,19 +2113,203 @@
             }
 
             function showValidationError(message) {
+                // Clear any existing button message
+                clearButtonMessage();
+                
+                // Show message near the button
+                const buttonMessageDiv = document.getElementById('buttonMessage');
+                buttonMessageDiv.textContent = message;
+                buttonMessageDiv.className = 'button-message error show';
+                
+                // Also show the original message at the top for compatibility
                 const messageDiv = document.getElementById('message');
                 messageDiv.textContent = message;
                 messageDiv.className = 'message error show';
                 
+                // Clear both messages after 8 seconds (longer than before)
                 setTimeout(() => {
+                    buttonMessageDiv.classList.remove('show');
                     messageDiv.classList.remove('show');
-                }, 4000);
+                }, 8000);
             }
 
             function clearValidationError() {
                 const messageDiv = document.getElementById('message');
                 messageDiv.classList.remove('show');
+                clearButtonMessage();
             }
+
+            function clearButtonMessage() {
+                const buttonMessageDiv = document.getElementById('buttonMessage');
+                buttonMessageDiv.classList.remove('show');
+            }
+
+            // Auto-save functionality
+            function autoSaveFormData() {
+                // Clear any existing timeout
+                if (autoSaveTimeout) {
+                    clearTimeout(autoSaveTimeout);
+                }
+                
+                // Debounce auto-save to avoid too many requests
+                autoSaveTimeout = setTimeout(async () => {
+                    try {
+                        const formData = gatherFormData();
+                        formData.session_id = sessionId;
+                        formData.current_step = currentStep;
+                        
+                        // Save to localStorage as backup
+                        localStorage.setItem('sossenior_form_data', JSON.stringify(formData));
+                        
+                        // Save to server
+                        const response = await fetch('/api/contact/partial', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData),
+                        });
+                        
+                        if (response.ok) {
+                            console.log('Auto-save successful');
+                            showAutoSaveIndicator();
+                        }
+                    } catch (error) {
+                        console.warn('Auto-save failed:', error);
+                        // Data is still saved in localStorage as backup
+                    }
+                }, 1000); // Wait 1 second after user stops typing/selecting
+            }
+            
+            function gatherFormData() {
+                const formData = new FormData(document.getElementById('contactForm'));
+                const data = Object.fromEntries(formData.entries());
+                
+                // Handle checkbox arrays
+                const checkboxes = ['difficult_tasks'];
+                checkboxes.forEach(field => {
+                    const values = formData.getAll(field);
+                    if (values.length > 0) {
+                        data[field] = values;
+                    }
+                });
+                
+                return data;
+            }
+            
+            function showAutoSaveIndicator() {
+                // Create or update auto-save indicator
+                let indicator = document.getElementById('autoSaveIndicator');
+                if (!indicator) {
+                    indicator = document.createElement('div');
+                    indicator.id = 'autoSaveIndicator';
+                    indicator.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: #27ae60;
+                        color: white;
+                        padding: 8px 16px;
+                        border-radius: 20px;
+                        font-size: 0.9rem;
+                        z-index: 10000;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                        pointer-events: none;
+                    `;
+                    document.body.appendChild(indicator);
+                }
+                
+                indicator.textContent = '✓ Progresso salvo';
+                indicator.style.opacity = '1';
+                
+                setTimeout(() => {
+                    indicator.style.opacity = '0';
+                }, 2000);
+            }
+            
+            async function restoreFormData() {
+                try {
+                    // First, try to get data from server
+                    const response = await fetch(`/api/contact/partial/${sessionId}`);
+                    if (response.ok) {
+                        const result = await response.json();
+                        if (result.found && result.data) {
+                            populateFormWithData(result.data);
+                            currentStep = result.data.current_step || 1;
+                            showStep(currentStep);
+                            updateProgress();
+                            updateNavigation();
+                            console.log('Form data restored from server');
+                            return;
+                        }
+                    }
+                } catch (error) {
+                    console.warn('Could not restore from server:', error);
+                }
+                
+                // Fallback to localStorage
+                try {
+                    const savedData = localStorage.getItem('sossenior_form_data');
+                    if (savedData) {
+                        const data = JSON.parse(savedData);
+                        populateFormWithData(data);
+                        currentStep = data.current_step || 1;
+                        showStep(currentStep);
+                        updateProgress();
+                        updateNavigation();
+                        console.log('Form data restored from localStorage');
+                    }
+                } catch (error) {
+                    console.warn('Could not restore from localStorage:', error);
+                }
+            }
+            
+            function populateFormWithData(data) {
+                // Populate text inputs, selects, and textareas
+                Object.keys(data).forEach(key => {
+                    if (key === 'difficult_tasks') {
+                        // Handle checkbox arrays
+                        const checkboxes = document.querySelectorAll(`input[name="${key}"]`);
+                        const values = Array.isArray(data[key]) ? data[key] : [];
+                        checkboxes.forEach(checkbox => {
+                            checkbox.checked = values.includes(checkbox.value);
+                            if (checkbox.checked) {
+                                checkbox.closest('.option-card').classList.add('selected');
+                            }
+                        });
+                    } else if (key !== 'session_id' && key !== 'current_step' && key !== 'id' && key !== 'created_at' && key !== 'updated_at' && key !== 'is_complete') {
+                        const input = document.querySelector(`[name="${key}"]`);
+                        if (input) {
+                            input.value = data[key] || '';
+                            
+                            // Handle radio buttons
+                            if (input.type === 'radio') {
+                                const radioButton = document.querySelector(`input[name="${key}"][value="${data[key]}"]`);
+                                if (radioButton) {
+                                    radioButton.checked = true;
+                                    radioButton.closest('.option-card').classList.add('selected');
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Add auto-save on input changes
+            document.addEventListener('input', (e) => {
+                if (e.target.closest('#contactForm')) {
+                    autoSaveFormData();
+                }
+            });
+            
+            document.addEventListener('change', (e) => {
+                if (e.target.closest('#contactForm')) {
+                    // Clear any validation messages when user starts making changes
+                    clearButtonMessage();
+                    autoSaveFormData();
+                }
+            });
 
             // Form submission
             document.querySelector('#contactForm').addEventListener('submit', async (e) => {
@@ -1449,7 +2320,7 @@
 
                 // Disable submit button and show loading
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '🔄 Enviando...';
+                submitBtn.innerHTML = 'Enviando...';
 
                 // Clear any previous messages
                 messageDiv.classList.remove('show');
@@ -1467,7 +2338,7 @@
                         }
                     });
 
-                    const response = await fetch('/contact', {
+                    const response = await fetch('/api/contact', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -1478,14 +2349,17 @@
                     const result = await response.json().catch(() => ({}));
 
                     if (response.ok) {
+                        // Clear saved data after successful submission
+                        localStorage.removeItem('sossenior_form_data');
+                        localStorage.removeItem('sossenior_session_id');
+                        
                         // Hide the entire form container
                         document.querySelector('.form-container').innerHTML = `
                             <div style="text-align: center; padding: 3rem 2rem;">
-                                <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
                                 <h3 style="font-size: 2rem; margin-bottom: 1rem; color: #2c3e50;">Obrigado!</h3>
                                 <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #6c757d;">Pesquisa enviada com sucesso!</p>
                                 <div style="background: linear-gradient(135deg, #3498db, #2c3e50); color: white; padding: 2rem; border-radius: 15px; margin: 2rem auto; max-width: 500px;">
-                                    <h4 style="color: #f39c12; font-size: 1.5rem; margin-bottom: 1rem;">Nos vemos em breve! 👋</h4>
+                                    <h4 style="color: #f39c12; font-size: 1.5rem; margin-bottom: 1rem;">Nos vemos em breve!</h4>
                                     <p style="line-height: 1.6; opacity: 0.9;">Sua opinião é muito importante para desenvolvermos o melhor serviço. Em breve entraremos em contato com novidades do SOS Sênior.</p>
                                 </div>
                                 <div style="margin-top: 2rem;">
@@ -1511,7 +2385,7 @@
                 } finally {
                     // Re-enable submit button
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = '🚀 Enviar Pesquisa';
+                    submitBtn.innerHTML = 'Enviar Pesquisa';
 
                     // Hide message after 6 seconds (only for errors)
                     if (messageDiv.classList.contains('error')) {
