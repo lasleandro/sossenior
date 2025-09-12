@@ -17,6 +17,7 @@ from ..database import get_db
 from ..auth import authenticate_user, create_access_token, get_current_user
 from ..models.user import AdminUser
 from ..models.contact import ContactSubmission
+from ..config import settings
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -54,7 +55,7 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = 
     user.last_login = datetime.utcnow()
     db.commit()
     
-    access_token_expires = timedelta(hours=24)
+    access_token_expires = timedelta(hours=settings.jwt_access_token_expire_hours)
     access_token = create_access_token(
         data={"sub": user.username}, expires_delta=access_token_expires
     )

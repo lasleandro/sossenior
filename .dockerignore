@@ -82,6 +82,9 @@ logs/
 
 # Documentation
 docs/
+*.md
+ENV_CLEANUP_SUMMARY.md
+AZURE_DEPLOYMENT_GUIDE_FINAL.md
 
 # Development files
 run_db_inspect.sh

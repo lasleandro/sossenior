@@ -26,6 +26,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 # Copy the entire application
 COPY . .
 
+# Make scripts executable
+RUN chmod +x startup.sh init_db.py
+
 # Create directory for database if using SQLite
 RUN mkdir -p /app/src/database
 
@@ -44,4 +47,4 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=30s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
 # Command to run the application
-CMD ["sh", "-c", "python -c 'from src.database import create_tables; from src.models import contact; create_tables()' && gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 --timeout 120 --access-logfile - --error-logfile - src.main:app"]
+CMD ["sh", "-c", "python init_db.py && gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 --timeout 120 --access-logfile - --error-logfile - src.main:app"]
