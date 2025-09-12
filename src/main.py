@@ -11,7 +11,9 @@ from datetime import datetime
 
 from .database import get_db, create_tables
 from .models.contact import ContactSubmission
+from .models.user import AdminUser
 from .config import settings
+from .routes.admin import router as admin_router
 
 # Create FastAPI app
 app = FastAPI(
@@ -32,6 +34,9 @@ app.add_middleware(
 # Mount static files
 app.mount("/static", StaticFiles(directory="src/static"), name="static")
 app.mount("/assets", StaticFiles(directory="src/assets"), name="assets")
+
+# Include admin router
+app.include_router(admin_router)
 
 # Pydantic models for request/response
 class ContactSubmissionBase(BaseModel):
@@ -207,6 +212,11 @@ async def read_root():
 async def health_check():
     """Health check endpoint for Azure Web App"""
     return {"status": "healthy", "app": settings.app_name, "version": settings.app_version}
+
+@app.get("/admin")
+async def admin_page():
+    """Serve the admin page"""
+    return FileResponse("src/static/admin.html")
 
 @app.post("/api/contact", response_model=dict)
 async def submit_contact_form(

@@ -123,6 +123,69 @@ class ContactSubmission(Base):
             'updated_at': self.updated_at.isoformat() if self.updated_at else None
         }
 
+    def to_export_dict(self):
+        """Export dictionary with question number prefixes for easy analysis"""
+        return {
+            # System identification
+            'ID': self.id,
+            'Session_ID': self.session_id,
+            'Complete': 'Sim' if self.is_complete else 'Não',
+            'Current_Step': self.current_step,
+            'Created_At': self.created_at.isoformat() if self.created_at else None,
+            'Updated_At': self.updated_at.isoformat() if self.updated_at else None,
+            
+            # Q1-Q3: Basic Demographics
+            'Q1_Respondent_Type': self.respondent_type,
+            'Q2_Age_Range': self.age_range,
+            'Q3_Income_Range': self.income_range,
+            
+            # Q4: Difficult Tasks
+            'Q4_Difficult_Tasks': ', '.join(json.loads(self.difficult_tasks)) if self.difficult_tasks else '',
+            'Q4_Other_Task': self.other_task,
+            
+            # Q5: Priority Rankings
+            'Q5_Priority_Emprestimos': self.priority_emprestimos,
+            'Q5_Priority_Gov_INSS': self.priority_gov_inss,
+            'Q5_Priority_Documentos': self.priority_documentos,
+            'Q5_Priority_Viagens': self.priority_viagens,
+            'Q5_Priority_Digitais': self.priority_digitais,
+            'Q5_Priority_Pagamentos': self.priority_pagamentos,
+            'Q5_Priority_Outros': self.priority_outros,
+            'Q5_Priority_Outros_Desc': self.priority_outros_desc,
+            
+            # Q6: Service Interest
+            'Q6_Would_Use_Service': self.would_use_service,
+            
+            # Q7: Service Priorities
+            'Q7_Service_Priority_Atendimento': self.service_priority_atendimento,
+            'Q7_Service_Priority_Seguranca': self.service_priority_seguranca,
+            'Q7_Service_Priority_Espaco': self.service_priority_espaco,
+            'Q7_Service_Priority_Relatorio': self.service_priority_relatorio,
+            'Q7_Service_Priority_Online': self.service_priority_online,
+            'Q7_Service_Priority_Presencial': self.service_priority_presencial,
+            'Q7_Service_Priority_Outros': self.service_priority_outros,
+            'Q7_Service_Priority_Outros_Desc': self.service_priority_outros_desc,
+            
+            # Q8-Q11: Access Preferences
+            'Q8_Preferred_Access': self.preferred_access,
+            'Q9_Travel_Time': self.travel_time,
+            'Q10_Session_Duration': self.session_duration,
+            'Q11_Online_Experience': self.online_experience,
+            
+            # Q12-Q14: Pricing
+            'Q12_Single_Service_Price': self.single_service_price,
+            'Q13_Monthly_Plan_Interest': self.monthly_plan_interest,
+            'Q14A_Package1_Price': self.package1_price,
+            'Q14B_Package2_Price': self.package2_price,
+            'Q14C_Package3_Price': self.package3_price,
+            
+            # Q15 & Contact: Final Questions
+            'Q15_Additional_Suggestions': self.additional_suggestions,
+            'Contact_Email': self.email,
+            'Contact_WhatsApp': self.whatsapp,
+            'Contact_Notification_Preference': self.notification_preference,
+        }
+
     def set_difficult_tasks(self, tasks_list):
         """Convert list of tasks to JSON string for storage"""
         self.difficult_tasks = json.dumps(tasks_list) if tasks_list else None

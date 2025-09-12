@@ -1,35 +1,44 @@
 # SOS Sênior - Landing Page
 
-Uma landing page moderna e responsiva para o negócio SOS Sênior, com formulário de contato integrado e backend Flask.
+Uma landing page moderna e responsiva para o negócio SOS Sênior, com formulário de contato integrado e backend FastAPI.
 
 ## Características
 
 - **Design Moderno**: Interface limpa e profissional com gradientes e animações
 - **Mobile-First**: Totalmente responsivo para dispositivos móveis
-- **Formulário Completo**: Baseado na pesquisa do plano de negócios
-- **Backend Flask**: API RESTful para processar formulários
+- **Formulário Completo**: Baseado na pesquisa do plano de negócios com save parcial
+- **Backend FastAPI**: API RESTful moderna e performática
 - **Banco SQLite**: Armazenamento de dados dos formulários
-- **Validação**: Campos obrigatórios e validação de email
+- **Validação**: Campos obrigatórios e validação de email com Pydantic
 - **WhatsApp**: Campo opcional com formatação automática
+- **Azure Ready**: Preparado para deployment em Azure Web App
+- **Containerizado**: Docker configurado para produção
 
 ## Estrutura do Projeto
 
 ```
-sos-senior-landing/
+sossenior/
 ├── src/
-│   ├── models/          # Modelos do banco de dados
+│   ├── models/          # Modelos do banco de dados (SQLAlchemy)
 │   │   ├── user.py      # Modelo de usuário (template)
 │   │   └── contact.py   # Modelo para formulários de contato
-│   ├── routes/          # Rotas da API
-│   │   ├── user.py      # Rotas de usuário (template)
-│   │   └── contact.py   # Rotas do formulário de contato
+│   ├── routes/          # Rotas legacy (não utilizadas)
 │   ├── static/          # Arquivos estáticos
 │   │   └── index.html   # Landing page principal
+│   ├── assets/          # Recursos da aplicação
+│   │   └── icon.png     # Ícone da aplicação
 │   ├── database/        # Banco de dados SQLite
-│   └── main.py          # Aplicação Flask principal
+│   ├── config.py        # Configurações da aplicação
+│   ├── database.py      # Setup do banco de dados
+│   └── main.py          # Aplicação FastAPI principal
 ├── requirements.txt     # Dependências Python
-├── run_server.py        # Script para executar o servidor
-└── README.md           # Este arquivo
+├── Dockerfile          # Container configuration para produção
+├── startup.sh          # Script de inicialização para Azure
+├── generate_keys.py    # Gerador de chaves de segurança
+├── .env.example        # Template de variáveis de ambiente
+├── AZURE_ENV_VARIABLES.md  # Guia de variáveis do Azure
+├── DEPLOYMENT_SUMMARY.md   # Resumo do deployment
+└── run_server.py       # Script para executar o servidor localmente
 ```
 
 ## Instalação e Configuração
@@ -37,34 +46,46 @@ sos-senior-landing/
 ### 1. Pré-requisitos
 - Python 3.11+
 - pip
+- Docker (opcional, para containerização)
 
 ### 2. Configuração do Ambiente
 
 ```bash
-# Criar ambiente virtual
-python -m venv venv
+# Ativar ambiente conda (recomendado)
+conda activate sos
 
-# Ativar ambiente virtual
-# No Windows:
-venv\Scripts\activate
-# No Linux/Mac:
-source venv/bin/activate
+# OU criar ambiente virtual
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate   # Windows
 
 # Instalar dependências
 pip install -r requirements.txt
 ```
 
-### 3. Executar a Aplicação
+### 3. Configuração de Ambiente
 
 ```bash
-# Opção 1: Usar o script personalizado
-python run_server.py
+# Copiar arquivo de exemplo
+cp .env.example .env
 
-# Opção 2: Executar diretamente
-python src/main.py
+# Gerar chaves de segurança
+python generate_keys.py
+
+# Editar .env com as chaves geradas
 ```
 
-A aplicação estará disponível em: `http://localhost:5001`
+### 4. Executar a Aplicação
+
+```bash
+# Desenvolvimento local
+python run_server.py
+
+# OU usando uvicorn diretamente
+uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+A aplicação estará disponível em: `http://localhost:8000`
 
 ## Funcionalidades
 
@@ -75,18 +96,39 @@ A aplicação estará disponível em: `http://localhost:5001`
 - **Formulário**: Pesquisa completa baseada no plano de negócios
 
 ### Formulário de Contato
-- Campos obrigatórios: tipo de respondente, faixa etária, renda, interesse no serviço, forma de acesso preferida, email
-- Campos opcionais: WhatsApp, sugestões adicionais
-- Checkboxes para múltiplas dificuldades
-- Validação client-side e server-side
-- Formatação automática do WhatsApp
+- **Save Parcial**: Formulário pode ser salvo em etapas
+- **Session Tracking**: Rastreamento por session_id
+- **Validação Robusta**: Pydantic para validação de dados
+- **Campos Flexíveis**: Campos obrigatórios e opcionais bem definidos
+- **API Moderna**: Endpoints RESTful com FastAPI
 
 ### API Endpoints
 
-#### POST /api/contact
-Submete um novo formulário de contato.
+#### GET /
+Página principal da aplicação.
 
-**Exemplo de payload:**
+#### GET /health
+Endpoint de health check para monitoramento.
+
+#### POST /api/contact
+Submete um formulário de contato completo.
+
+#### POST /api/contact/partial
+Salva formulário parcialmente com session_id.
+
+#### GET /api/contact/partial/{session_id}
+Recupera dados parciais salvos por session_id.
+
+#### GET /api/contact
+Lista todas as submissões (para administração).
+
+#### GET /api/contact/{submission_id}
+Obtém submissão específica por ID.
+
+#### GET /api/contact/stats
+Estatísticas básicas das submissões.
+
+**Exemplo de payload (formulário completo):**
 ```json
 {
   "respondent_type": "familiar",
@@ -99,24 +141,74 @@ Submete um novo formulário de contato.
   "whatsapp": "(11) 99999-9999",
   "additional_suggestions": "Sugestões adicionais..."
 }
+}
 ```
-
-#### GET /api/contact
-Lista todas as submissões (para administração).
-
-#### GET /api/contact/stats
-Estatísticas básicas das submissões.
 
 ## Banco de Dados
 
 O banco SQLite é criado automaticamente na primeira execução. A tabela `contact_submissions` armazena:
 
-- Dados demográficos (tipo, idade, renda)
-- Dificuldades enfrentadas (JSON array)
-- Interesse no serviço
-- Preferências de atendimento
-- Informações de contato
-- Timestamp da submissão
+- **Dados demográficos**: tipo, idade, renda
+- **Dificuldades enfrentadas**: JSON array de tarefas
+- **Rankings de prioridades**: para diferentes categorias de serviços
+- **Interesse no serviço**: sim/talvez/não
+- **Preferências de atendimento**: presencial/online/indiferente
+- **Informações de contato**: email, WhatsApp
+- **Sistema de sessões**: para saves parciais com session_id
+- **Timestamps**: created_at e updated_at automáticos
+
+### Estrutura da Tabela
+- `id`: Primary key
+- `session_id`: Para tracking de sessões
+- `current_step`: Etapa atual do formulário
+- `is_complete`: Flag de formulário completo
+- Demais campos conforme o modelo Pydantic
+
+## Deployment
+
+### 🚀 Azure Web App (Produção)
+
+A aplicação está pronta para deployment no Azure Web App:
+
+```bash
+# 1. Gerar chaves de segurança
+python generate_keys.py
+
+# 2. Configurar variáveis de ambiente no Azure
+# Ver: AZURE_ENV_VARIABLES.md
+
+# 3. Deploy via Container (recomendado)
+docker build -t sossenior .
+az acr build --registry <your-registry> --image sossenior:latest .
+
+# 4. OU deploy direto do código fonte
+# Azure detectará automaticamente requirements.txt
+```
+
+**Variáveis essenciais para Azure:**
+- `DEBUG=false`
+- `SECRET_KEY=<chave-gerada>`
+- `JWT_SECRET_KEY=<chave-gerada>`
+- `CORS_ORIGINS=https://your-app.azurewebsites.net`
+- `DATABASE_URL=sqlite:///./database/app.db`
+
+### 🐳 Docker
+
+```bash
+# Build da imagem
+docker build -t sossenior .
+
+# Executar localmente
+docker run -p 8000:8000 \
+  -e DEBUG=false \
+  -e SECRET_KEY=your-secret \
+  sossenior
+```
+
+### 📚 Documentação de Deploy
+- `AZURE_ENV_VARIABLES.md`: Guia completo de variáveis de ambiente
+- `DEPLOYMENT_SUMMARY.md`: Resumo de arquivos e configurações
+- `AZURE_DEPLOYMENT.md`: Instruções detalhadas de deployment
 
 ## Personalização
 
@@ -127,30 +219,40 @@ As cores principais podem ser alteradas no CSS do `index.html`:
 - Laranja: `#f39c12`
 - Gradientes personalizados
 
-### Conteúdo
-- Textos podem ser editados diretamente no `index.html`
-- Serviços e planos podem ser modificados nas respectivas seções
-- Formulário pode ser expandido adicionando campos no HTML e no modelo `contact.py`
+### Configuração
+- **Environment Variables**: Todas as configurações via `.env` ou Azure App Settings
+- **CORS**: Configuração flexível para múltiplos domínios
+- **Database**: SQLite para desenvolvimento, PostgreSQL recomendado para produção
 
-## Deployment
+## Tecnologias Utilizadas
 
-### Opções de Deploy
-1. **Heroku**: Adicionar `Procfile` e configurar variáveis de ambiente
-2. **DigitalOcean**: Usar App Platform ou Droplet
-3. **AWS**: EC2, Elastic Beanstalk ou Lambda
-4. **Vercel/Netlify**: Para frontend + API serverless
-
-### Configurações de Produção
-- Alterar `SECRET_KEY` para valor seguro
-- Configurar banco de dados PostgreSQL (opcional)
-- Adicionar HTTPS
-- Configurar domínio personalizado
+- **Backend**: FastAPI 0.104.1
+- **Database**: SQLAlchemy 2.0.23 + SQLite
+- **Validation**: Pydantic 2.5.0
+- **Server**: Uvicorn + Gunicorn (produção)
+- **Container**: Docker com Python 3.11-slim
+- **Deploy**: Azure Web App ready
 
 ## Suporte
 
-Para dúvidas ou suporte técnico, consulte a documentação do Flask ou entre em contato com o desenvolvedor.
+Para dúvidas ou suporte técnico:
+- Consulte a [documentação do FastAPI](https://fastapi.tiangolo.com/)
+- Veja os arquivos de deployment na pasta raiz
+- Entre em contato com o desenvolvedor
 
 ## Licença
 
 Este projeto foi desenvolvido especificamente para SOS Sênior.
+
+---
+
+## 📋 Quick Start Checklist
+
+- [ ] Ativar ambiente conda: `conda activate sos`
+- [ ] Instalar dependências: `pip install -r requirements.txt`
+- [ ] Gerar chaves: `python generate_keys.py`
+- [ ] Configurar `.env` com as chaves geradas
+- [ ] Executar localmente: `python run_server.py`
+- [ ] Testar em: `http://localhost:8000`
+- [ ] Para Azure: configurar variáveis em `AZURE_ENV_VARIABLES.md`
 

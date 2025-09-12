@@ -57,6 +57,7 @@ try:
     settings.DATABASE_URL = settings.database_url
     settings.CORS_ORIGINS = settings.cors_origins
     settings.SECRET_KEY = settings.secret_key
+    settings.JWT_SECRET_KEY = settings.jwt_secret_key
 except Exception:
     # If assignment fails for any reason, the lowercase attributes still exist
     pass
